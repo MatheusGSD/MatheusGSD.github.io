@@ -2,18 +2,32 @@
 # dos placares da rodada até o fim do gráfico das três faixas, reduzida para o tamanho do card.
 # Uso (depois de ferramentas/importa_jogo_parado.py): python ferramentas/og_jogo_parado.py
 import io
+import os
 from pathlib import Path
 from PIL import Image
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA = RAIZ / "public" / "textos" / "jogo-parado-gremio-mirassol"
 LARG, ALT = 1200, 630
+# alternativa quando o Chromium padrão não está baixado (o Playwright 1.58 procura o headless shell 1208)
+ALTERNATIVO = (Path(os.environ.get("LOCALAPPDATA", "")) / "ms-playwright" / "chromium_headless_shell-1255"
+               / "chrome-headless-shell-win64" / "chrome-headless-shell.exe")
+
+
+def abre(p):
+    try:
+        return p.chromium.launch()
+    except Error as e:
+        if "Executable doesn't exist" not in str(e) or not ALTERNATIVO.is_file():
+            raise
+        print(f"Chromium padrão ausente; usando {ALTERNATIVO.parent.parent.name}")
+        return p.chromium.launch(executable_path=str(ALTERNATIVO))
 
 
 def main():
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = abre(p)
         pg = b.new_page(viewport={"width": 1600, "height": 840}, color_scheme="light", device_scale_factor=2)
         erros = []
         pg.on("console", lambda m: m.type == "error" and erros.append(m.text))

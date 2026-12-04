@@ -1,6 +1,7 @@
 # Importa o artigo "o jogo parado de Grêmio 1 x 0 Mirassol" para o site.
 # A página é gerada fora daqui, por C:\dev\teoriadosjogosRENATO\pagina.py (→ pagina/index.html). Este script só injeta
-# os metadados do site no <head> e o link de volta ao site (topo e rodapé); o resto da página fica byte a byte igual.
+# os metadados do site no <head> e o link de volta ao site (topo e rodapé); o resto da página fica igual, só com as
+# quebras de linha em LF.
 # Uso: python ferramentas/importa_jogo_parado.py C:/dev/teoriadosjogosRENATO/pagina/index.html [--sha <SHA-256 aprovado>]
 # Com --sha, recusa a origem se o hash for outro (o projeto pode estar no meio de uma edição).
 # Grava public/textos/jogo-parado-gremio-mirassol/index.html (e nada fora do repositório).
@@ -47,6 +48,8 @@ def main():
     sha = hashlib.sha256(bruto).hexdigest()
     if esperado and sha != esperado:
         sys.exit(f"a origem tem SHA-256 {sha}, não o aprovado {esperado}; nada foi gravado")
+    # a origem sai com CRLF; o repositório guarda LF (core.autocrlf), e o HTML lê os dois do mesmo jeito
+    html = html.replace("\r\n", "\n")
     img = URL + "artigo_og.png"
 
     cabeca = f"""<title>{esc(TITULO)} · Matheus Dalmolin</title>

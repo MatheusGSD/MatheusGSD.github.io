@@ -11,7 +11,8 @@ from playwright.sync_api import sync_playwright
 RAIZ = Path(__file__).resolve().parent.parent
 DIST = RAIZ / "dist"
 SAIDA = RAIZ / "ferramentas" / "_capturas"
-PAGINAS = ["/", "/projetos/", "/textos/", "/sobre/", "/textos/swing-simples-segundo-turno/", "/textos/enchente-e-voto/", "/nao-existe/"]
+PAGINAS = ["/", "/projetos/", "/textos/", "/sobre/", "/textos/swing-simples-segundo-turno/", "/textos/enchente-e-voto/",
+           "/textos/jogo-parado-gremio-mirassol/", "/nao-existe/"]
 PORTA = 4329
 
 
@@ -34,7 +35,9 @@ class Silencioso(http.server.SimpleHTTPRequestHandler):
 
 def main():
     SAIDA.mkdir(exist_ok=True)
-    srv = socketserver.TCPServer(("127.0.0.1", PORTA), partial(Silencioso, directory=str(DIST)))
+    # com threads: o TCPServer simples atende uma conexão por vez (fila de 5) e recusava imagens da página inicial
+    socketserver.ThreadingTCPServer.daemon_threads = True
+    srv = socketserver.ThreadingTCPServer(("127.0.0.1", PORTA), partial(Silencioso, directory=str(DIST)))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = f"http://127.0.0.1:{PORTA}"
     problemas = []

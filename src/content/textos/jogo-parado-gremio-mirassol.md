@@ -1,6 +1,6 @@
 ---
-titulo: "Ninguém precisou combinar o jogo parado da Arena"
-lede: "Do gol do Cruzeiro, aos 68', até o apito, esperar era a cada instante a melhor resposta do Grêmio e também a do Mirassol. Um modelo de teoria dos jogos mostra por que, quanto valia e quem pagou."
+titulo: "Grêmio x Mirassol pela teoria dos jogos: esperar era a melhor resposta dos dois"
+lede: "Teoria dos jogos no fim de Grêmio 1 x 0 Mirassol: esperar era uma boa estratégia? E surgiria sem combinação para quem sabia os outros placares? Para o Mirassol, sim; para o Grêmio, por pouco."
 tipo: artigo
 data: 2026-12-03
 # HTML pronto, gerado por pagina.py (pagina/index.html) no repositório público da análise,
